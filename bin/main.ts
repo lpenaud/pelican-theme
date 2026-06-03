@@ -1,3 +1,6 @@
-import { buildAll } from "../src/build.ts";
+#!/usr/bin/env -S deno run --allow-read --allow-write --allow-env
+import { main } from "../scripts/build.ts";
 
-await buildAll();
+if (import.meta.main) {
+  main(Deno.args.slice());
+}

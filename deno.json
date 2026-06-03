@@ -1,8 +1,11 @@
 {
   "tasks": {
-    "build": "deno run --allow-read --allow-write --allow-env bin/main.ts"
+    "build": "deno run --allow-read --allow-write --allow-env bin/main.ts build",
+    "watch": "deno run --allow-read --allow-write --allow-env bin/main.ts watch"
   },
   "imports": {
+    "@deno/emit": "jsr:@deno/emit@^0.46.0",
+    "@std/async": "jsr:@std/async@^1.4.0",
     "@std/path": "jsr:@std/path@^1.1.4",
     "bulma": "npm:bulma@^1.0.4",
     "sass": "npm:sass@^1.99.0"
