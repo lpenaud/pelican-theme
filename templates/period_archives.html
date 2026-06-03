@@ -1,14 +1,11 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block title %}{{ SITENAME|striptags }} - {{ period
+| reverse | join(' ') }} archives{% endblock %} {% block content %}
+<h2>Archives for {{ period | reverse | join(' ') }}</h2>
 
-{% block title %}{{ SITENAME|striptags }} - {{ period | reverse | join(' ') }} archives{% endblock %}
-
-{% block content %}
-    <h2>Archives for {{ period | reverse | join(' ') }}</h2>
-
-    <dl>
-        {% for article in dates %}
-            <dt>{{ article.locale_date }}</dt>
-            <dd><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></dd>
-        {% endfor %}
-    </dl>
+<dl>
+  {% for article in dates %}
+  <dt>{{ article.locale_date }}</dt>
+  <dd><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></dd>
+  {% endfor %}
+</dl>
 {% endblock %}
