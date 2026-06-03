@@ -2,5 +2,8 @@
   "files.associations": {
     "*.html": "jinja-html"
   },
+  "deno.disablePaths": [
+    "src"
+  ],
   "deno.enable": true
 }

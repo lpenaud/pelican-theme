@@ -1,1 +1,15 @@
 @use "bulma/sass" as bulma;
+
+// Tooggle dropdown menu on mobile
+.navbar-item {
+    &.has-dropdown {
+      .navbar-dropdown {
+        display: none;
+      }
+      &.is-active {
+        .navbar-dropdown {
+          display: block;
+        }
+      }
+   }
+}
