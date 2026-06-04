@@ -1,31 +1,51 @@
-{% extends "base.html" %} {% block content %} {% block content_title %}
-<h2>All articles</h2>
-{% endblock %} {% for article in articles_page.object_list %}
-<article>
-  <header>
-    <h2>
-      <a
-        href="{{ SITEURL }}/{{ article.url }}"
-        rel="bookmark"
-        title="Permalink to {{ article.title|striptags }}"
-      >{{ article.title }}</a>
-    </h2>
-  </header>
-  <section>{{ article.summary }}</section>
-  <footer>
-    <p>
-      Published: <time datetime="{{ article.date.isoformat() }}">
-        {{ article.locale_date }}
-      </time>
-    </p>
-    {%- if article.authors %}
-    <address>
-      By {% for author in article.authors %}
-      <a href="{{ SITEURL }}/{{ author.url }}">{{ author }}</a>
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <section class="section">
+      {% block content_title %}
+      <h1 class="title is-1">All articles</h1>
+      {% endblock %}
+    </section>
+
+    <section class="section">
+      {% for article in articles_page.object_list %}
+      <article class="box">
+
+        <header>
+          <h2 class="title is-3"><a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
+              title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a></h2>
+          <h3 class="subtitle is-5"><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></h3>
+        </header>
+
+        <section class="mt-4 mb-4">
+          {{ article.summary }}
+        </section>
+
+        <footer>
+          <p>
+            Date:
+            <time datetime="{{ article.date.isoformat() }}">
+              {{ article.date.strftime('%d %B %Y') }}
+            </time>
+          </p>
+          <div class="tags mt-1">
+            {% for tag in article.tags %}
+            <a class="tag is-link" href="{{ SITEURL }}/{{ tag.url }}">#{{ tag }}</a>
+            {% endfor %}
+          </div>
+        </footer>
+
+      </article>
       {% endfor %}
-    </address>
-    {%- endif %}
-  </footer>
-</article>
-{% endfor %} {% if articles_page.has_other_pages() %} {% include
-'pagination.html' %} {% endif %} {% endblock content %}
+    </section>
+
+    {% if articles_page.has_other_pages() %}
+    <section class="section">
+      {% include 'pagination.html' %}
+    </section>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock content %}
