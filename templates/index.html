@@ -14,9 +14,19 @@
       <article class="box">
 
         <header>
-          <h2 class="title is-3"><a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
-              title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a></h2>
-          <p class="subtitle is-5"><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></p>
+          <section>
+            <h2 class="title is-3"><a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
+                title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a></h2>
+            <p class="subtitle is-5"><a rel="bookmark" href="{{ SITEURL }}/{{ article.url }}" title="Permalink to {{ article.title|striptags }}">{{ article.subtitle }}</a></p>
+          </section>
+          <section>
+            <p>
+              Publié le :
+              <time datetime="{{ article.date.isoformat() }}">
+                {{ article.locale_date }}
+              </time>
+            </p>
+          </section>
         </header>
 
         <section class="mt-4 mb-4">
@@ -24,12 +34,7 @@
         </section>
 
         <footer>
-          <p>
-            Date:
-            <time datetime="{{ article.date.isoformat() }}">
-              {{ article.date.strftime('%d %B %Y') }}
-            </time>
-          </p>
+          <p>Category: <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></p>
           {# See: https://bulma.io/documentation/elements/tag/#list-of-tags #}
           <div class="tags mt-1">
             {% for tag in article.tags %}
