@@ -1,3 +1,4 @@
+{# https://bulma.io/documentation/components/navbar/ #}
 <nav class="navbar is-fixed-top is-scheme" role="navigation" aria-label="main navigation">
   <div class="container">
     <div class="navbar-brand">
@@ -18,7 +19,6 @@
       <div class="navbar-end">
         {% if DISPLAY_CATEGORIES_ON_MENU %}
         <div class="navbar-item has-dropdown is-hoverable">
-          {# TODO: Update categories #}
           <a class="navbar-link">Categories</a>
           <div class="navbar-dropdown">
             {% for cat, null in categories %}

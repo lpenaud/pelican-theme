@@ -1,6 +1,30 @@
-{% if DEFAULT_PAGINATION %} {% set first_page = articles_paginator.page(1) %} {%
-set last_page = articles_paginator.page(articles_paginator.num_pages) %}
-<nav>
+{# https://bulma.io/documentation/components/pagination/ #}
+{% macro pagination_link(pageIndex) %}
+{% set classes=["pagination-link"] %}
+{% if pageIndex == current_page %}
+{% classes.append("is-current") %}
+{% endif %}
+<li><a {% if %} class="{{ classes|join(' ') }}"
+    aria-label="Goto page {{ pageIndex }}" href="{{ SITEURL }}/{{ articles_paginator.page(pageIndex) }}">{{ pageIndex
+    }}</a></li>
+{%- endmacro %}
+{% if DEFAULT_PAGINATION %}
+{% set first_page = articles_paginator.page(1) %}
+{% set last_page = articles_paginator.page(articles_paginator.num_pages) %}
+<nav class="pagination is-centered" role="navigation" aria-label="pagination">
+  {% if articles_page.has_previous() %}
+  <a class="pagination-previous" href="{{ SITEURL }}/{{ articles_previous_page.url }}">Previous</a>
+  {% endif %}
+  {% if articles_page.has_next() %}
+  <a class="pagination-next" href="{{ SITEURL }}/{{ articles_next_page.url }}">Next page</a>
+  {% endif %}
+  {% if articles_paginator.num_pages > 1 %}
+  <ul>
+    {% for i in range(max(articles_paginator.page - 5, 1), min(articles_paginator.page + 5, articles_paginator.num_pages) + 1) %}
+    {{ pagination_link(i) }}
+    {% endfor %}
+  </ul>
+  {% endif %}
   <ul>
     {% if articles_page.has_previous() %}
     <li><a href="{{ SITEURL }}/{{ first_page.url }}">&Lang;</a></li>

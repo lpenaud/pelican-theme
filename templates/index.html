@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
+{# https://bulma.io/documentation/layout/section #}
 <section class="section">
   <div class="container">
     <section class="section">
@@ -29,6 +30,7 @@
               {{ article.date.strftime('%d %B %Y') }}
             </time>
           </p>
+          {# See: https://bulma.io/documentation/elements/tag/#list-of-tags #}
           <div class="tags mt-1">
             {% for tag in article.tags %}
             <a class="tag is-link" href="{{ SITEURL }}/{{ tag.url }}">#{{ tag }}</a>
