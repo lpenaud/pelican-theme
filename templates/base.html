@@ -82,24 +82,16 @@
   <body class="has-navbar-fixed-top">
     {% block body %}
     <header>
-      {% block nav %} {% include 'navbar.html' %} {% endblock nav %}
+      {% include 'navbar.html' %}
     </header>
 
     <main>
-      {% block content %} {% endblock content %}
+      {% block content %}
+      {% endblock content %}
     </main>
 
-    <footer>
-      {% block footer %}
-      <address>
-        Proudly powered by <a rel="nofollow" href="https://getpelican.com/"
-        >Pelican</a>, which takes great advantage of <a
-          rel="nofollow"
-          href="https://www.python.org/"
-        >Python</a>.
-      </address>
-      {% endblock footer %}
-    </footer>
+    {% include 'footer.html' %}
+    
     {% endblock body %}
   </body>
 </html>

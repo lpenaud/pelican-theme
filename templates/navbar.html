@@ -30,6 +30,17 @@
           </div>
         </div>
         {% endif %}
+        {% if DISPLAY_TAGS_ON_MENU %}
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link">Tags</a>
+          <div class="navbar-dropdown">
+            {% for t, null in tags %}
+            <a class="navbar-item" href="{{ SITEURL }}/{{ t.url }}" {% if t==tag %} aria-current="page" {%
+              endif %}>{{t}}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
         {% if DISPLAY_PAGES_ON_MENU %}
         <div class="navbar-item has-dropdown is-hoverable">
           {% for p in pages %}
