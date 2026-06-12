@@ -4,9 +4,9 @@
 <section class="section">
   <div class="container">
     <section class="section">
-      {% block content_title %}
+      {# https://bulma.io/documentation/elements/title/ #}
       <h1 class="title is-1">All articles</h1>
-      {% endblock %}
+      <p class="subtitle is-3">{% block content_title %}{% endblock %}</p>
     </section>
 
     <section class="section">
@@ -16,7 +16,7 @@
         <header>
           <h2 class="title is-3"><a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
               title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a></h2>
-          <h3 class="subtitle is-5"><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></h3>
+          <p class="subtitle is-5"><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></p>
         </header>
 
         <section class="mt-4 mb-4">
