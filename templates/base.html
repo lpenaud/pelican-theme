@@ -8,14 +8,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% if SITESUBTITLE %}
     <meta name="description" content="{{ SITESUBTITLE }}" />
-    {% endif %} {% if CSS_FILE %}
+    {% endif %}
+    {% for css in CSS_FILES %}
     <link
       rel="stylesheet"
-      href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/{{ CSS_FILE }}"
+      href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/{{ css }}"
     />
-    {% endif %} {% if STYLESHEET_URL %}
+    {% endfor %}
+    {% if STYLESHEET_URL %}
     <link rel="stylesheet" type="text/css" href="{{ STYLESHEET_URL }}" />
-    {% endif %} {% for js in JS_FILES %}
+    {% endif %}
+    {% for js in JS_FILES %}
     <script
       src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/{{js}}"
       type="module"
