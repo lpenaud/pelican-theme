@@ -1,9 +1,4 @@
-function* parents(node: HTMLElement | null) {
-  while (node !== null) {
-    yield node;
-    node = node.parentElement;
-  }
-}
+import { parentsTree } from "./utils.ts";
 
 (function () {
   const navbar = document.getElementById("navbar");
@@ -23,8 +18,9 @@ function* parents(node: HTMLElement | null) {
     navbar.classList.toggle("is-active");
   });
 
+  // FIXME: Conflit with is-hoverable class
   navbar.addEventListener("click", (ev) => {
-    for (const node of parents(ev.target as HTMLElement | null)) {
+    for (const node of parentsTree(ev.target as HTMLElement | null)) {
       if (node.classList.contains("has-dropdown")) {
         node.classList.toggle("is-active");
         break;
