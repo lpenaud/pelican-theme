@@ -58,11 +58,11 @@ export async function* watchFs(dir: string, ...exts: string[]) {
   console.log("Watch '%s'", dir);
   const watcher = new FsWatcher(dir);
   for await (const entries of watcher) {
-    for (const [path, kind] of entries) {
+    for (const [path, kinds] of entries) {
       if (!exts.some((e) => path.endsWith(e))) {
         continue;
       }
-      console.log("On %s '%s'", kind, stdPath.relative(".", path));
+      console.log("On %s '%s'", kinds, stdPath.relative(".", path));
       yield path;
     }
   }

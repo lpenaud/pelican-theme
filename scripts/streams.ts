@@ -1,6 +1,6 @@
 import { debounce, DebouncedFunction } from "@std/async/debounce";
 
-type FsWatcherChunkType = [string, Deno.FsEvent["kind"]][];
+type FsWatcherChunkType = [string, Set<Deno.FsEvent["kind"]>][];
 
 interface FsWatcherOptions {
   ms: number;
@@ -14,7 +14,8 @@ export class FsWatcher extends ReadableStream<FsWatcherChunkType> {
   >;
 
   #abort: AbortController;
-  #pendings: Map<string, Deno.FsEvent["kind"]>;
+
+  #pendings: Map<string, Set<Deno.FsEvent["kind"]>>;
 
   constructor(paths: string | string[], options?: Partial<FsWatcherOptions>) {
     const { ms }: FsWatcherOptions = {
@@ -41,7 +42,8 @@ export class FsWatcher extends ReadableStream<FsWatcherChunkType> {
   ) {
     for await (const entry of this.#watcher) {
       for (const p of entry.paths) {
-        this.#pendings.set(p, entry.kind);
+        this.#pendings.getOrInsertComputed(p, () => new Set())
+          .add(entry.kind);
       }
       this.#debounced(controller);
     }
@@ -55,5 +57,6 @@ export class FsWatcher extends ReadableStream<FsWatcherChunkType> {
 
   #cancel(reason: unknown) {
     this.#abort.abort(reason);
+    this.#watcher.close();
   }
 }
