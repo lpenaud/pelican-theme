@@ -1,5 +1,53 @@
 @use "bulma/sass" as bulma;
 
+// Base commune pour toutes les admonitions
+div.admonition {
+  @extend .message;
+  
+  .admonition-title {
+    @extend .message-header;
+
+    margin-bottom: 0;
+  }
+
+  .last {
+    @extend .message-body;
+  }
+
+  &.important {
+    @extend .is-primary;
+  }
+
+  &.attention, &.danger, &.error {
+    @extend .is-danger;
+  }
+
+  &.caution, &.warning {
+    @extend .is-warning;
+  }
+
+  &.hint {
+    @extend .is-info;
+  }
+
+  &.note {
+    @extend .is-link;
+  }
+
+  &.tip {
+    @extend .is-success;
+  }
+
+  // Remove default characters injected by RST
+  &::before {
+    display: none;
+  }
+}
+
+.article-content .section {
+  padding: 0;
+}
+
 // Tooggle dropdown menu on mobile
 .navbar-item {
     &.has-dropdown {
