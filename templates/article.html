@@ -16,7 +16,7 @@
 {% block content %}
 <section class="section">
   <div class="container">
-    <article>
+    <article id="{{ article.slug }}">
 
       <header class="section">
         <section class="mb-4">
@@ -65,34 +65,22 @@
       </section>
 
       <footer class="section">
-        <p>
-          Published: <time datetime="{{ article.date.isoformat() }}">
-            {{ article.locale_date }}
-          </time>
-        </p>
-        {% if article.modified %}
-        <p>
-          Last updated: <time datetime="{{ article.modified.isoformat() }}">
-            {{ article.locale_modified }}
-          </time>
-        </p>
-        {% endif %} {% if article.authors %}
-        <address>
-          By {% for author in article.authors %}
-          <a href="{{ SITEURL }}/{{ author.url }}">{{ author }}</a>
-          {% endfor %}
-        </address>
-        {% endif %} {% if article.category %}
-        <p>
-          Category: <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
-        </p>
-        {% endif %} {% if article.tags %}
-        <p>
-          Tags: {% for tag in article.tags %}
-          <a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>
-          {% endfor %}
-        </p>
-        {% endif %}
+        <div class="content has-text-centered">
+          <p>
+            {% for key,value in vars.items() %}
+              {{ key }}: {{ value }}<br />
+            {% endfor %}
+            {% if article.next %}
+            <a href="{{ article.next.url }}">Article suivant</a>
+            {% endif %}
+            <br />
+            <a href="#{{ article.slug }}">↑ Back to the top</a>
+            <br />
+            {% if prev_article %}
+            <a href="{{ prev_article.url }}" class="older">Article précédent</a>
+            {% endif %}
+          </p>
+        </div>
       </footer>
     </article>
   </div>

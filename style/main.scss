@@ -1,5 +1,9 @@
 @use "bulma/sass" as bulma;
 
+html {
+  scroll-behavior: smooth;
+}
+
 // Base commune pour toutes les admonitions
 div.admonition {
   @extend .message;
@@ -54,6 +58,7 @@ div.admonition {
       .navbar-dropdown {
         display: none;
       }
+      
       &.is-active {
         .navbar-dropdown {
           display: block;
